@@ -1,12 +1,12 @@
-defmodule ConcurrencyVsParallelismWeb do
+defmodule LearnProcessWeb do
   @moduledoc """
   The entrypoint for defining your web interface, such
   as controllers, components, channels, and so on.
 
   This can be used in your application as:
 
-      use ConcurrencyVsParallelismWeb, :controller
-      use ConcurrencyVsParallelismWeb, :html
+      use LearnProcessWeb, :controller
+      use LearnProcessWeb, :html
 
   The definitions below will be executed for every controller,
   component, etc, so keep them short and clean, focused
@@ -40,7 +40,7 @@ defmodule ConcurrencyVsParallelismWeb do
     quote do
       use Phoenix.Controller, formats: [:html, :json]
 
-      use Gettext, backend: ConcurrencyVsParallelismWeb.Gettext
+      use Gettext, backend: LearnProcessWeb.Gettext
 
       import Plug.Conn
 
@@ -80,16 +80,16 @@ defmodule ConcurrencyVsParallelismWeb do
   defp html_helpers do
     quote do
       # Translation
-      use Gettext, backend: ConcurrencyVsParallelismWeb.Gettext
+      use Gettext, backend: LearnProcessWeb.Gettext
 
       # HTML escaping functionality
       import Phoenix.HTML
       # Core UI components
-      import ConcurrencyVsParallelismWeb.CoreComponents
+      import LearnProcessWeb.CoreComponents
 
       # Common modules used in templates
       alias Phoenix.LiveView.JS
-      alias ConcurrencyVsParallelismWeb.Layouts
+      alias LearnProcessWeb.Layouts
 
       # Routes generation with the ~p sigil
       unquote(verified_routes())
@@ -99,9 +99,9 @@ defmodule ConcurrencyVsParallelismWeb do
   def verified_routes do
     quote do
       use Phoenix.VerifiedRoutes,
-        endpoint: ConcurrencyVsParallelismWeb.Endpoint,
-        router: ConcurrencyVsParallelismWeb.Router,
-        statics: ConcurrencyVsParallelismWeb.static_paths()
+        endpoint: LearnProcessWeb.Endpoint,
+        router: LearnProcessWeb.Router,
+        statics: LearnProcessWeb.static_paths()
     end
   end
 

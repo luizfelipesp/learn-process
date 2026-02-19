@@ -1,4 +1,4 @@
-# defmodule ConcurrencyVsParallelism.Fruits.SteamVsEnum do
+# defmodule LearnProcess.Fruits.SteamVsEnum do
 #   def call() do
 #     steam_result = :timer.tc(fn -> do_call(:steam) end)
 #     enum_result = :timer.tc(fn -> do_call(:enum) end)

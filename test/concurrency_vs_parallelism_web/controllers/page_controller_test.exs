@@ -1,5 +1,5 @@
-defmodule ConcurrencyVsParallelismWeb.PageControllerTest do
-  use ConcurrencyVsParallelismWeb.ConnCase
+defmodule LearnProcessWeb.PageControllerTest do
+  use LearnProcessWeb.ConnCase
 
   test "GET /", %{conn: conn} do
     conn = get(conn, ~p"/")

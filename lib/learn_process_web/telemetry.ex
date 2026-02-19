@@ -1,4 +1,4 @@
-defmodule ConcurrencyVsParallelismWeb.Telemetry do
+defmodule LearnProcessWeb.Telemetry do
   use Supervisor
   import Telemetry.Metrics
 
@@ -53,23 +53,23 @@ defmodule ConcurrencyVsParallelismWeb.Telemetry do
       ),
 
       # Database Metrics
-      summary("concurrency_vs_parallelism.repo.query.total_time",
+      summary("learn_process.repo.query.total_time",
         unit: {:native, :millisecond},
         description: "The sum of the other measurements"
       ),
-      summary("concurrency_vs_parallelism.repo.query.decode_time",
+      summary("learn_process.repo.query.decode_time",
         unit: {:native, :millisecond},
         description: "The time spent decoding the data received from the database"
       ),
-      summary("concurrency_vs_parallelism.repo.query.query_time",
+      summary("learn_process.repo.query.query_time",
         unit: {:native, :millisecond},
         description: "The time spent executing the query"
       ),
-      summary("concurrency_vs_parallelism.repo.query.queue_time",
+      summary("learn_process.repo.query.queue_time",
         unit: {:native, :millisecond},
         description: "The time spent waiting for a database connection"
       ),
-      summary("concurrency_vs_parallelism.repo.query.idle_time",
+      summary("learn_process.repo.query.idle_time",
         unit: {:native, :millisecond},
         description:
           "The time the connection spent waiting before being checked out for the query"
@@ -87,7 +87,7 @@ defmodule ConcurrencyVsParallelismWeb.Telemetry do
     [
       # A module, function and arguments to be invoked periodically.
       # This function must call :telemetry.execute/3 and a metric must be added above.
-      # {ConcurrencyVsParallelismWeb, :count_users, []}
+      # {LearnProcessWeb, :count_users, []}
     ]
   end
 end

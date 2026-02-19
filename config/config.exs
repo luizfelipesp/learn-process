@@ -7,22 +7,22 @@
 # General application configuration
 import Config
 
-config :concurrency_vs_parallelism,
-  ecto_repos: [ConcurrencyVsParallelism.Repo],
+config :learn_process,
+  ecto_repos: [LearnProcess.Repo],
   generators: [timestamp_type: :utc_datetime]
 
 # Configures the endpoint
-config :concurrency_vs_parallelism, ConcurrencyVsParallelismWeb.Endpoint,
+config :learn_process, LearnProcessWeb.Endpoint,
   url: [host: "localhost"],
   adapter: Bandit.PhoenixAdapter,
   render_errors: [
     formats: [
-      html: ConcurrencyVsParallelismWeb.ErrorHTML,
-      json: ConcurrencyVsParallelismWeb.ErrorJSON
+      html: LearnProcessWeb.ErrorHTML,
+      json: LearnProcessWeb.ErrorJSON
     ],
     layout: false
   ],
-  pubsub_server: ConcurrencyVsParallelism.PubSub,
+  pubsub_server: LearnProcess.PubSub,
   live_view: [signing_salt: "SMs2AYwe"]
 
 # Configures the mailer
@@ -32,13 +32,12 @@ config :concurrency_vs_parallelism, ConcurrencyVsParallelismWeb.Endpoint,
 #
 # For production it's recommended to configure a different adapter
 # at the `config/runtime.exs`.
-config :concurrency_vs_parallelism, ConcurrencyVsParallelism.Mailer,
-  adapter: Swoosh.Adapters.Local
+config :learn_process, LearnProcess.Mailer, adapter: Swoosh.Adapters.Local
 
 # Configure esbuild (the version is required)
 config :esbuild,
   version: "0.25.4",
-  concurrency_vs_parallelism: [
+  learn_process: [
     args:
       ~w(js/app.js --bundle --target=es2022 --outdir=../priv/static/assets/js --external:/fonts/* --external:/images/* --alias:@=.),
     cd: Path.expand("../assets", __DIR__),
@@ -48,7 +47,7 @@ config :esbuild,
 # Configure tailwind (the version is required)
 config :tailwind,
   version: "4.1.7",
-  concurrency_vs_parallelism: [
+  learn_process: [
     args: ~w(
       --input=assets/css/app.css
       --output=priv/static/assets/css/app.css

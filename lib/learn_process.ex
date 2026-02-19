@@ -1,6 +1,6 @@
-defmodule ConcurrencyVsParallelism do
+defmodule LearnProcess do
   @moduledoc """
-  ConcurrencyVsParallelism keeps the contexts that define your domain
+  LearnProcess keeps the contexts that define your domain
   and business logic.
 
   Contexts are also responsible for managing your data, regardless

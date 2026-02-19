@@ -1,6 +1,6 @@
-defmodule ConcurrencyVsParallelism.Fruits.Parallelism do
-  alias ConcurrencyVsParallelism.Fruits.Fruit
-  alias ConcurrencyVsParallelism.Repo
+defmodule LearnProcess.Fruits.Parallelism do
+  alias LearnProcess.Fruits.Fruit
+  alias LearnProcess.Repo
 
   @database_limit 65535
 

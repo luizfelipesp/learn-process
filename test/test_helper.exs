@@ -1,2 +1,2 @@
 ExUnit.start()
-Ecto.Adapters.SQL.Sandbox.mode(ConcurrencyVsParallelism.Repo, :manual)
+Ecto.Adapters.SQL.Sandbox.mode(LearnProcess.Repo, :manual)

@@ -1,4 +1,4 @@
-defmodule ConcurrencyVsParallelism.Repo.Migrations.AddFruitsTable do
+defmodule LearnProcess.Repo.Migrations.AddFruitsTable do
   use Ecto.Migration
 
   def change do
