@@ -15,7 +15,9 @@ defmodule LearnProcess.Application do
       # Start a worker by calling: LearnProcess.Worker.start_link(arg)
       # {LearnProcess.Worker, arg},
       # Start to serve requests, typically the last entry
-      LearnProcessWeb.Endpoint
+      LearnProcessWeb.Endpoint,
+      {LearnProcess.Scheduler, 0},
+      {LearnProcess.TokenManager, [1, 2, 3, 4, 5]}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
