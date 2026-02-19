@@ -1,4 +1,4 @@
-defmodule ConcurrencyVsParallelism.Fruits.Fruit do
+defmodule Process.Fruits.Fruit do
   use Ecto.Schema
 
   schema "fruits" do

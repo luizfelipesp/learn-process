@@ -1,4 +1,4 @@
-defmodule ConcurrencyVsParallelism.LearnAboutTasks do
+defmodule Process.LearnAboutTasks do
   def main do
     task = Task.async(&heavy_work/0)
 

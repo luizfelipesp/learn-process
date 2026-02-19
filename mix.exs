@@ -1,9 +1,9 @@
-defmodule ConcurrencyVsParallelism.MixProject do
+defmodule Process.MixProject do
   use Mix.Project
 
   def project do
     [
-      app: :concurrency_vs_parallelism,
+      app: :process,
       version: "0.1.0",
       elixir: "~> 1.15",
       elixirc_paths: elixirc_paths(Mix.env()),
@@ -20,7 +20,7 @@ defmodule ConcurrencyVsParallelism.MixProject do
   # Type `mix help compile.app` for more information.
   def application do
     [
-      mod: {ConcurrencyVsParallelism.Application, []},
+      mod: {Process.Application, []},
       extra_applications: [:logger, :runtime_tools]
     ]
   end
@@ -82,10 +82,13 @@ defmodule ConcurrencyVsParallelism.MixProject do
       "ecto.reset": ["ecto.drop", "ecto.setup"],
       test: ["ecto.create --quiet", "ecto.migrate --quiet", "test"],
       "assets.setup": ["tailwind.install --if-missing", "esbuild.install --if-missing"],
-      "assets.build": ["tailwind concurrency_vs_parallelism", "esbuild concurrency_vs_parallelism"],
+      "assets.build": [
+        "tailwind process",
+        "esbuild process"
+      ],
       "assets.deploy": [
-        "tailwind concurrency_vs_parallelism --minify",
-        "esbuild concurrency_vs_parallelism --minify",
+        "tailwind process --minify",
+        "esbuild process --minify",
         "phx.digest"
       ],
       precommit: ["compile --warning-as-errors", "deps.unlock --unused", "format", "test"]

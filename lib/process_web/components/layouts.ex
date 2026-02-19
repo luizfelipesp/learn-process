@@ -1,9 +1,9 @@
-defmodule ConcurrencyVsParallelismWeb.Layouts do
+defmodule ProcessWeb.Layouts do
   @moduledoc """
   This module holds layouts and related functionality
   used by your application.
   """
-  use ConcurrencyVsParallelismWeb, :html
+  use ProcessWeb, :html
 
   # Embed all files in layouts/* within this module.
   # The default root.html.heex file contains the HTML

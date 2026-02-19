@@ -1,4 +1,4 @@
-defmodule ConcurrencyVsParallelism.DataCase do
+defmodule Process.DataCase do
   @moduledoc """
   This module defines the setup for tests requiring
   access to the application's data layer.
@@ -10,7 +10,7 @@ defmodule ConcurrencyVsParallelism.DataCase do
   we enable the SQL sandbox, so changes done to the database
   are reverted at the end of every test. If you are using
   PostgreSQL, you can even run database tests asynchronously
-  by setting `use ConcurrencyVsParallelism.DataCase, async: true`, although
+  by setting `use Process.DataCase, async: true`, although
   this option is not recommended for other databases.
   """
 
@@ -18,17 +18,17 @@ defmodule ConcurrencyVsParallelism.DataCase do
 
   using do
     quote do
-      alias ConcurrencyVsParallelism.Repo
+      alias Process.Repo
 
       import Ecto
       import Ecto.Changeset
       import Ecto.Query
-      import ConcurrencyVsParallelism.DataCase
+      import Process.DataCase
     end
   end
 
   setup tags do
-    ConcurrencyVsParallelism.DataCase.setup_sandbox(tags)
+    Process.DataCase.setup_sandbox(tags)
     :ok
   end
 
@@ -36,7 +36,7 @@ defmodule ConcurrencyVsParallelism.DataCase do
   Sets up the sandbox based on the test tags.
   """
   def setup_sandbox(tags) do
-    pid = Ecto.Adapters.SQL.Sandbox.start_owner!(ConcurrencyVsParallelism.Repo, shared: not tags[:async])
+    pid = Ecto.Adapters.SQL.Sandbox.start_owner!(Process.Repo, shared: not tags[:async])
     on_exit(fn -> Ecto.Adapters.SQL.Sandbox.stop_owner(pid) end)
   end
 

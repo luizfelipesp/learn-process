@@ -1,4 +1,4 @@
-defmodule ConcurrencyVsParallelismWeb.CoreComponents do
+defmodule ProcessWeb.CoreComponents do
   @moduledoc """
   Provides core UI components.
 
@@ -27,7 +27,7 @@ defmodule ConcurrencyVsParallelismWeb.CoreComponents do
 
   """
   use Phoenix.Component
-  use Gettext, backend: ConcurrencyVsParallelismWeb.Gettext
+  use Gettext, backend: ProcessWeb.Gettext
 
   alias Phoenix.LiveView.JS
 
@@ -457,9 +457,9 @@ defmodule ConcurrencyVsParallelismWeb.CoreComponents do
     # with our gettext backend as first argument. Translations are
     # available in the errors.po file (as we use the "errors" domain).
     if count = opts[:count] do
-      Gettext.dngettext(ConcurrencyVsParallelismWeb.Gettext, "errors", msg, msg, count, opts)
+      Gettext.dngettext(ProcessWeb.Gettext, "errors", msg, msg, count, opts)
     else
-      Gettext.dgettext(ConcurrencyVsParallelismWeb.Gettext, "errors", msg, opts)
+      Gettext.dgettext(ProcessWeb.Gettext, "errors", msg, opts)
     end
   end
 

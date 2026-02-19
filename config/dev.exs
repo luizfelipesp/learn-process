@@ -1,11 +1,11 @@
 import Config
 
 # Configure your database
-config :concurrency_vs_parallelism, ConcurrencyVsParallelism.Repo,
+config :process, Process.Repo,
   username: "postgres",
   password: "postgres",
   hostname: "localhost",
-  database: "concurrency_vs_parallelism_dev",
+  database: "process_dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
   pool_size: 10
@@ -16,7 +16,7 @@ config :concurrency_vs_parallelism, ConcurrencyVsParallelism.Repo,
 # The watchers configuration can be used to run external
 # watchers to your application. For example, we can use it
 # to bundle .js and .css sources.
-config :concurrency_vs_parallelism, ConcurrencyVsParallelismWeb.Endpoint,
+config :process, ProcessWeb.Endpoint,
   # Binding to loopback ipv4 address prevents access from other machines.
   # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
   http: [ip: {127, 0, 0, 1}, port: String.to_integer(System.get_env("PORT") || "4000")],
@@ -26,8 +26,8 @@ config :concurrency_vs_parallelism, ConcurrencyVsParallelismWeb.Endpoint,
   secret_key_base: "oaKhcCsuUObTSfkQJsVAGs247DOHx8pOCTinpaumk0j8EdFh9dJVvET5i9nm1DLH",
   watchers: [
     esbuild:
-      {Esbuild, :install_and_run, [:concurrency_vs_parallelism, ~w(--sourcemap=inline --watch)]},
-    tailwind: {Tailwind, :install_and_run, [:concurrency_vs_parallelism, ~w(--watch)]}
+      {Esbuild, :install_and_run, [:process, ~w(--sourcemap=inline --watch)]},
+    tailwind: {Tailwind, :install_and_run, [:process, ~w(--watch)]}
   ]
 
 # ## SSL Support
@@ -54,18 +54,18 @@ config :concurrency_vs_parallelism, ConcurrencyVsParallelismWeb.Endpoint,
 # different ports.
 
 # Watch static and templates for browser reloading.
-config :concurrency_vs_parallelism, ConcurrencyVsParallelismWeb.Endpoint,
+config :process, ProcessWeb.Endpoint,
   live_reload: [
     web_console_logger: true,
     patterns: [
       ~r"priv/static/(?!uploads/).*(js|css|png|jpeg|jpg|gif|svg)$",
       ~r"priv/gettext/.*(po)$",
-      ~r"lib/concurrency_vs_parallelism_web/(?:controllers|live|components|router)/?.*\.(ex|heex)$"
+      ~r"lib/process_web/(?:controllers|live|components|router)/?.*\.(ex|heex)$"
     ]
   ]
 
 # Enable dev routes for dashboard and mailbox
-config :concurrency_vs_parallelism, dev_routes: true
+config :process, dev_routes: true
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"

@@ -1,4 +1,4 @@
-# ConcurrencyVsParallelism
+# Process
 
 To start your Phoenix server:
 

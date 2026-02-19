@@ -1,14 +1,14 @@
-defmodule ConcurrencyVsParallelismWeb.ErrorHTMLTest do
-  use ConcurrencyVsParallelismWeb.ConnCase, async: true
+defmodule ProcessWeb.ErrorHTMLTest do
+  use ProcessWeb.ConnCase, async: true
 
   # Bring render_to_string/4 for testing custom views
   import Phoenix.Template, only: [render_to_string: 4]
 
   test "renders 404.html" do
-    assert render_to_string(ConcurrencyVsParallelismWeb.ErrorHTML, "404", "html", []) == "Not Found"
+    assert render_to_string(ProcessWeb.ErrorHTML, "404", "html", []) == "Not Found"
   end
 
   test "renders 500.html" do
-    assert render_to_string(ConcurrencyVsParallelismWeb.ErrorHTML, "500", "html", []) == "Internal Server Error"
+    assert render_to_string(ProcessWeb.ErrorHTML, "500", "html", []) == "Internal Server Error"
   end
 end
